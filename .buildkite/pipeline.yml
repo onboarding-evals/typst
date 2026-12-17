@@ -1,0 +1,17 @@
+steps:
+  - label: ":rust: Compile Typst tests"
+    env:
+      BUILDKITE_AGENT_CACHE_REGISTRY: "~"
+      BUILDKITE_AGENT_CACHE_FAIL_ON_ERROR: "true"
+      RUST_IMAGE: "rust:1.98-bookworm"
+    command: |
+      set -eu
+      echo "--- Restore Cargo cache"
+      time buildkite-agent cache restore
+      echo "--- Compile workspace tests"
+      time docker run --rm --user "$$(id -u):$$(id -g)" \
+        -v "$$PWD:/work" -w /work \
+        -e CARGO_HOME=/work/.cargo-home -e CARGO_PROFILE_TEST_DEBUG=0 \
+        "$$RUST_IMAGE" cargo test --locked --workspace --no-run
+      echo "--- Save Cargo cache"
+      time buildkite-agent cache save

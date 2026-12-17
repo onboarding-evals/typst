@@ -1,0 +1,12 @@
+caches:
+  - name: typst_cargo
+    cache_key:
+      - typst-cargo-v1
+      - { agent: os }
+      - { agent: arch }
+      - { env: RUST_IMAGE }
+      - { checksum: Cargo.lock }
+    target_paths:
+      - .cargo-home/registry
+      - .cargo-home/git
+      - target
